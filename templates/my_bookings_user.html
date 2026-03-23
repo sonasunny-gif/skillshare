@@ -1,0 +1,58 @@
+{% extends 'base_user.html' %}
+
+{% block title %}Book Service | SkillShare Local{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h4>My Bookings</h4>
+
+    <table class="table mt-3">
+        <thead>
+            <tr>
+                <th>Worker</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Service</th>
+                <th>Start time</th>
+                <th>End time</th>
+                <th>Booked On</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.skill.worker.user.username }}</td>
+                <td>{{ booking.skill.worker.phone }}</td>
+                <td>{{ booking.skill.worker.user.email }}</td>
+                <td>{{ booking.skill.title }}</td>
+                <td>{{ booking.start_time }}</td>
+                <td>{{ booking.end_time }}</td>
+                <td>{{ booking.created_at|date:"d M Y" }}</td>
+                <td>
+                    <span class="badge bg-warning">
+                        {{ booking.status }}
+                    </span>
+                </td>
+                <td>
+                    <a href="{% url 'booking_chat' booking.id %}"
+                       class="btn btn-sm btn-outline-primary">
+                       Chat
+                    </a>
+                </td>
+                <td>
+                    {% if booking.status == "Completed" and not booking.review %}
+                        <a href="{% url 'add_review_user' booking.id %}"
+                           class="btn btn-warning">
+                           Add Review
+                        </a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock content %}

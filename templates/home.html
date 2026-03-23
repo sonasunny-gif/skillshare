@@ -1,0 +1,145 @@
+{% extends 'base_home.html' %}
+
+{% block title %}Home | SkillShare Local{% endblock %}
+
+{% block extra_css %}
+<style>
+    .service-card:hover {
+        transform: translateY(-5px);
+        transition: 0.3s;
+    }
+</style>
+{% endblock extra_css %}
+
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold">
+            Find Trusted Local Services Near You
+        </h1>
+        <p class="lead mt-3">
+            Connect with skilled professionals in your neighborhood —
+            fast, secure, and community-driven.
+        </p>
+        <div class="mt-4">
+            <a href="#" class="btn btn-warning btn-lg me-2">
+                Get Started
+            </a>
+            <a href="#features" class="btn btn-outline-light btn-lg">
+                Learn More
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEARCH SECTION ================= -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="fw-bold mb-3">
+                    Find Skilled Professionals Near You
+                </h2>
+                <p class="text-muted mb-4">
+                    Search for trusted local services in your neighborhood
+                </p>
+
+                <form method="get">
+                    <div class="row g-2">
+                        <div class="col-md-5">
+                            <input type="text"
+                                   name="q"
+                                   class="form-control"
+                                   placeholder="Search by skill (Plumber, Tutor...)">
+                        </div>
+
+                        <div class="col-md-4">
+                            <select name="category" class="form-select">
+                                <option value="">All Categories</option>
+                                {% for cat in categories %}
+                                    <option value="{{ cat.id }}">
+                                        {{ cat.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 d-grid">
+                            <button class="btn btn-primary">
+                                🔍 Search
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SERVICES LIST ================= -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold">
+                Available Services Near You
+            </h3>
+        </div>
+
+
+        <div class="row g-4">
+            {% for skill in skills %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card service-card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            {{ skill.title }}
+                        </h5>
+
+                        <p class="text-muted small mb-1">
+                            Category: {{ skill.category.name }}
+                        </p>
+
+                        <p class="card-text">
+                            {{ skill.description|truncatechars:90 }}
+                        </p>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-success">
+                                ₹ {{ skill.price }} per day
+                            </span>
+                            <a href="#"
+                               class="btn btn-outline-primary btn-sm">
+                                View
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">
+                No services available in your area right now.
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= CALL TO ACTION ================= -->
+<section class="bg-primary text-white py-5">
+    <div class="container text-center">
+        <h3 class="fw-bold">
+            Are You a Skilled Worker?
+        </h3>
+        <p class="mb-4">
+            Showcase your skills and get local job opportunities
+        </p>
+        <a href="#" class="btn btn-warning btn-lg">
+            Add Your Skill
+        </a>
+    </div>
+</section>
+
+{% endblock content %}

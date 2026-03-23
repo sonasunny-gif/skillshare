@@ -1,0 +1,86 @@
+{% extends 'base_admin.html' %}
+
+{% block title %} Update Profile | Admin {% endblock %}
+
+{% block content %}
+
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold text-center mb-4">
+                            Update Profile
+                        </h4>
+
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <!-- Username -->
+                            <div class="mb-3">
+                                <label class="form-label">Username</label>
+                                <input type="text"
+                                       name="username"
+                                       class="form-control"
+                                       value="{{ request.user.username }}"
+                                       required>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email"
+                                       name="email"
+                                       class="form-control"
+                                       value="{{ request.user.email }}"
+                                       required>
+                            </div>
+
+                             <!-- Password -->
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password"
+                                       name="password"
+                                       class="form-control">
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="text"
+                                       name="phone"
+                                       class="form-control"
+                                       value="{{ reg.phone }}">
+                            </div>
+
+                            <!-- ZIP -->
+                            <div class="mb-3">
+                                <label class="form-label">ZIP Code</label>
+                                <input type="text"
+                                       name="zip_code"
+                                       class="form-control"
+                                       value="{{ reg.zip_code }}"
+                                       required>
+                            </div>
+
+                            <div class="d-grid">
+                                <button class="btn btn-primary">
+                                    Update Profile
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

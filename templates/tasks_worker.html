@@ -1,0 +1,71 @@
+{% extends 'base_worker.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h4 class="mb-4">My Assigned Tasks</h4>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Service</th>
+                <th>Customer</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.skill.title }}</td>
+                <td>{{ booking.user.user.username }}</td>
+                <td>{{ booking.start_time|date:"d M Y H:i" }}</td>
+                <td>{{ booking.end_time|date:"d M Y H:i" }}</td>
+
+                <td>
+                    {% if booking.status == "Pending" %}
+                        <span class="badge bg-warning">Pending</span>
+                    {% elif booking.status == "Approved" %}
+                        <span class="badge bg-success">Approved</span>
+                    {% elif booking.status == "Completed" %}
+                        <span class="badge bg-primary">Completed</span>
+                    {% else %}
+                        <span class="badge bg-danger">Rejected</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if booking.status == "Pending" %}
+                        <a href="{% url 'upd_book_stat_worker' booking.id %}?status=Approved"
+                           class="btn btn-sm btn-success">Accept</a>
+
+                        <a href="{% url 'upd_book_stat_worker' booking.id %}?status=Rejected"
+                           class="btn btn-sm btn-danger">Reject</a>
+                    {% endif %}
+
+                     {% if booking.status == "Approved" %}
+                        <a href="{% url 'upd_book_stat_worker' booking.id %}?status=Completed"
+                           class="btn btn-sm btn-success">Complete</a>
+                    {% endif %}
+
+                    <a href="{% url 'booking_chat' booking.id %}"
+                       class="btn btn-sm btn-outline-primary">
+                       Chat
+                    </a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted">
+                    No tasks assigned yet.
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base_admin.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h4 class="mb-4">Worker Reviews</h4>
+
+    <div class="card shadow">
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Worker</th>
+                        <th>Reviewer</th>
+                        <th>Rating</th>
+                        <th>Comment</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for review in reviews %}
+                    <tr id="row-{{ review.id }}">
+                        <td>{{ review.worker.user.username }}</td>
+                        <td>{{ review.reviewer.user.username }}</td>
+                        <td>
+                            <span class="text-warning fw-bold">
+                                {{ review.rating }} ⭐
+                            </span>
+                        </td>
+                        <td>{{ review.comment }}</td>
+                        <td>{{ review.created_at|date:"d M Y" }}</td>
+                        <td>
+                            <button class="btn btn-sm btn-danger delete-btn"
+                                    data-id="{{ review.id }}">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            No reviews found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    function getCSRFToken() {
+        return document.querySelector('[name=csrfmiddlewaretoken]').value;
+    }
+
+    document.querySelectorAll(".delete-btn").forEach(button => {
+
+        button.addEventListener("click", function(){
+
+            const reviewId = this.dataset.id;
+
+            if(!confirm("Delete this review?")) return;
+
+            fetch(`/delete_review_adm/${reviewId}/`, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCSRFToken(),
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.status === "success"){
+                    document.getElementById(`row-${reviewId}`).remove();
+                }
+            });
+
+        });
+
+    });
+
+});
+</script>
+
+{% csrf_token %}
+{% endblock %}

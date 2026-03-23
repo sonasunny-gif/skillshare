@@ -1,0 +1,48 @@
+{% extends 'base_worker.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <!-- ⭐ Rating Section -->
+            <div class="card shadow border-0 mb-4">
+                <div class="card-header bg-warning text-dark text-center">
+                    <h4 class="mb-0">My Ratings & Reviews</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <h5 class="text-center mb-3">
+                        Average Rating:
+                        <span class="fw-bold">
+                            {{ avg_rating|default:"No ratings yet"|floatformat:1 }}
+                        </span> ⭐
+                    </h5>
+
+                    <hr>
+
+                    {% for review in reviews %}
+                        <div class="card mb-2 p-3 bg-light">
+                            <strong>{{ review.rating }} ⭐</strong>
+                            <p class="mb-1">{{ review.comment }}</p>
+                            <small class="text-muted">
+                                By {{ review.reviewer.user.username }}
+                                | {{ review.created_at|date:"d M Y" }}
+                            </small>
+                        </div>
+                    {% empty %}
+                        <p class="text-center text-muted">
+                            No reviews yet.
+                        </p>
+                    {% endfor %}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

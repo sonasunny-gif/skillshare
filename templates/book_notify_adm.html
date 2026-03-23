@@ -1,0 +1,55 @@
+{% extends 'base_admin.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h4 class="mb-3">Notifications</h4>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>User</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for n in jnj %}
+                    <tr>
+                        <td>{{ n.user.user.username }}</td>
+
+                        <td>{{ n.message }}</td>
+
+                        <td>{{ n.created_at|date:"d M Y H:i" }}</td>
+
+                        <td>
+                            <a href="{% url 'delete_notification_adm' n.id %}"
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Delete this notification?');">
+                               Delete
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            No notifications available
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
